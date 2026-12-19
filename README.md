@@ -34,11 +34,15 @@ non-AI version at some point, or to switch to one if someone else writes it.
 
 ## Building
 
-Needs the 32-bit mingw-w64 cross compiler (`i686-w64-mingw32-gcc`, `windres`), e.g. `apt install gcc-mingw-w64-i686`.
+Needs the mingw-w64 cross compilers, e.g. `apt install gcc-mingw-w64-i686 gcc-mingw-w64-x86-64 zip`.
 
-    ./gen_wacup_winefixes/build.sh
-    ./gen_mpris/build.sh
+    ./gen_wacup_winefixes/build.sh [32|64]
+    ./gen_mpris/build.sh [32|64]
+    ./build-all.sh <version>     # both plugins, 32- and 64-bit, zipped into dist/
+
+Output goes to `dist/<bits>/`. WACUP is a 32-bit program, so use the 32-bit build; 64-bit builds are provided for completeness.
+CI builds both on every push, and pushing a tag like `v0.1.0` publishes a GitHub release with `win32` and `win64` zips.
 
 ## Status / licence
 
-Experimental and unsupported. No licence has been chosen yet, so all rights are reserved until one is added.
+Experimental and unsupported. MIT licensed, see `LICENSE`.
